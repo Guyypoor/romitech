@@ -340,6 +340,10 @@ def main():
         img = f'{SITE}/img/{p["img"]}.webp' if p['img'] is not None and p['img'] >= 0 else None
         if not img:
             continue  # גוגל דוחה מוצר בלי תמונה
+        # גוגל דוחה תמונה קטנה (מתחת ל-250 פיקסל בצלע הקצרה, למשל רצועות שעון) – לפיד: גרסה מרופדת בלבן 400x400
+        fimg = os.path.join(ROOT, 'img', 'feed', f'{p["img"]}.jpg')
+        if os.path.exists(fimg):
+            img = f'{SITE}/img/feed/{p["img"]}.jpg'
         ship = 0 if p['price'] >= SHIP_FREE else SHIP_FEE
         items.append(
             '<item>'
